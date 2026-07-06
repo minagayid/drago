@@ -8,7 +8,16 @@ Turn "I need a dental clinic website" into: site architecture, theme selection, 
 
 ## Architecture
 
-7-layer multi-agent system:
+7-stage multi-agent pipeline. Each agent reads the shared build context
+(the accumulated decisions of earlier stages), emits a reasoning trace, and
+writes its output back for downstream agents. A stage failure degrades the
+build to `partial` instead of aborting it, so runs stay inspectable.
+
+```text
+brief -> Requirement -> Architect -> Theme -> Plugin -> Deployment -> SEO -> Security -> plan + trace
+```
+
+Agents (see `agents/`):
 - Requirement Agent: business → required features
 - Site Architect: pages, navigation, user journeys
 - Theme Agent: theme scoring & selection
@@ -21,7 +30,14 @@ Turn "I need a dental clinic website" into: site architecture, theme selection, 
 
 ```bash
 python drago.py --help
-python drago.py build --brief "Dental clinic website"
+python drago.py build --brief "Dental clinic website"          # human-readable reasoning trace
+python drago.py build --brief "Dental clinic website" --json   # full machine-readable plan
+```
+
+## Test
+
+```bash
+python -m unittest discover -s tests -v
 ```
 
 ## Code
@@ -30,9 +46,12 @@ python drago.py build --brief "Dental clinic website"
 from agents.orchestrator import Orchestrator
 from agents.deploy import SiteDeployer
 
-plan = Orchestrator().run("Dental clinic website")
-deploy = SiteDeployer(plan)
-result = deploy.apply()
+result = Orchestrator().run("Dental clinic website")
+result["plan"]        # per-agent decisions keyed by stage
+result["trace"]       # reasoning steps for every stage
+
+deploy = SiteDeployer(result["plan"]["deployment"])
+deploy.apply()
 ```
 
 ## Stack
