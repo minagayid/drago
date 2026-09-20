@@ -1,20 +1,13 @@
 import argparse
+import json
 import sys
 
 
 def build(brief: str) -> dict:
-    """Run the full DRAGO build pipeline."""
-    try:
-        from agents.orchestrator import Orchestrator
-        result = Orchestrator().run(brief)
-        return result
-    except Exception as e:
-        # ponytail: stub until agents are implemented; keep CLI runnable
-        return {
-            "status": "not_implemented",
-            "brief": brief,
-            "error": f"{type(e).__name__}: {e}",
-        }
+    """Run the offline DRAGO planning pipeline."""
+    from agents.orchestrator import Orchestrator
+
+    return Orchestrator().run(brief)
 
 
 def main(argv=None):
@@ -27,8 +20,7 @@ def main(argv=None):
 
     args = parser.parse_args(argv)
     if args.command == "build":
-        result = build(args.brief)
-        print(result)
+        print(json.dumps(build(args.brief), indent=2, sort_keys=True))
     else:
         parser.print_help()
         raise SystemExit(1)

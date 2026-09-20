@@ -1,6 +1,6 @@
 # DRAGO - Distributed Reasoning Agent for Generative Operations
 
-AI website engineering platform. Builds production-ready sites using theme/plugin ecosystems instead of generating thousands of lines of code.
+AI website engineering platform. Produces an inspectable, deterministic site plan using theme/plugin ecosystems instead of generating thousands of lines of code.
 
 ## Mission
 
@@ -8,7 +8,7 @@ Turn "I need a dental clinic website" into: site architecture, theme selection, 
 
 ## Architecture
 
-7-layer multi-agent system:
+7-layer planning pipeline:
 - Requirement Agent: business → required features
 - Site Architect: pages, navigation, user journeys
 - Theme Agent: theme scoring & selection
@@ -17,11 +17,16 @@ Turn "I need a dental clinic website" into: site architecture, theme selection, 
 - SEO Agent: schema, keywords, metadata, sitemap
 - Security Agent: firewall, malware scan, backups, login protection
 
+The current implementation is offline and deterministic. It creates a reviewable
+plan and a truthful deployment dry-run; it does not select a hosting provider,
+use credentials, or publish a site.
+
 ## Run
 
 ```bash
 python drago.py --help
 python drago.py build --brief "Dental clinic website"
+python -m unittest discover -s tests -v
 ```
 
 ## Code
@@ -32,7 +37,7 @@ from agents.deploy import SiteDeployer
 
 plan = Orchestrator().run("Dental clinic website")
 deploy = SiteDeployer(plan)
-result = deploy.apply()
+result = deploy.apply()  # dry-run; returns status=dry_run
 ```
 
 ## Stack
