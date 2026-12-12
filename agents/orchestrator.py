@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import re
 
+from .deploy import deployment_blockers
+
 
 _AGENTS = (
     "requirements",
@@ -57,7 +59,7 @@ class Orchestrator:
             "plugins": {"status": "complete", "output": {"recommended": plugins, "selection_policy": "vetted and least-privilege"}},
             "deployment": {
                 "status": "blocked",
-                "output": {"provider": None, "reason": "hosting target and credentials were not supplied"},
+                "output": {"provider": None, **deployment_blockers()},
             },
             "seo": {
                 "status": "complete",

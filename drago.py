@@ -1,6 +1,7 @@
 import argparse
 import json
-import sys
+
+from agents.deploy import SiteDeployer
 
 
 def build(brief: str) -> dict:
@@ -11,19 +12,21 @@ def build(brief: str) -> dict:
 
 
 def main(argv=None):
-    argv = argv or sys.argv[1:]
     parser = argparse.ArgumentParser(prog="drago")
-    sub = parser.add_subparsers(dest="command")
-
-    build_parser = sub.add_parser("build")
-    build_parser.add_argument("--brief", required=True)
+    sub = parser.add_subparsers(dest="command", required=True)
+    for command, help_text in (
+        ("build", "Generate an offline site plan."),
+        ("dry-run", "Preview the deployment boundary without publishing."),
+    ):
+        sub.add_parser(command, help=help_text).add_argument("--brief", required=True)
 
     args = parser.parse_args(argv)
-    if args.command == "build":
-        print(json.dumps(build(args.brief), indent=2, sort_keys=True))
-    else:
-        parser.print_help()
-        raise SystemExit(1)
+    try:
+        plan = build(args.brief)
+    except ValueError as exc:
+        parser.error(str(exc))
+    result = SiteDeployer(plan).apply() if args.command == "dry-run" else plan
+    print(json.dumps(result, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":
