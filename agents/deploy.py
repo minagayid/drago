@@ -7,6 +7,16 @@ pretend to deploy without a configured provider, credentials, and approval.
 from __future__ import annotations
 
 
+def deployment_blockers() -> dict:
+    """Shared preflight details for the planner and the blocked execution path."""
+    return {
+        "reason": "No hosting adapter is configured. This planner cannot publish a site.",
+        "required_before_execution": [
+            "hosting adapter", "hosting provider", "domain", "credentials", "explicit approval"
+        ],
+    }
+
+
 class SiteDeployer:
     def __init__(self, plan: dict):
         self.plan = plan
@@ -24,7 +34,6 @@ class SiteDeployer:
             "status": "blocked",
             "action": "deploy",
             "side_effects": [],
-            "reason": "No hosting adapter or credentials are configured.",
-            "required_before_execution": ["hosting provider", "domain", "credentials", "explicit approval"],
+            **deployment_blockers(),
             "plan": self.plan,
         }

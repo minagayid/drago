@@ -26,8 +26,14 @@ use credentials, or publish a site.
 ```bash
 python drago.py --help
 python drago.py build --brief "Dental clinic website"
+python drago.py dry-run --brief "Dental clinic website"
 python -m unittest discover -s tests -v
 ```
+
+The `dry-run` command wraps the same plan under `plan` with `status=dry_run`
+and an empty `side_effects` list. The deployment step stays blocked until
+a hosting adapter is implemented and its prerequisites are met. No command
+publishes a site. Use public business information only.
 
 ## Code
 
