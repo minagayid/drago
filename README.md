@@ -1,5 +1,7 @@
 # DRAGO - Distributed Reasoning Agent for Generative Operations
 
+[Run DRAGO](#run) · [Explore the architecture](#architecture) · [Find the implementation](#code)
+
 AI website engineering platform. Produces an inspectable, deterministic site plan using theme/plugin ecosystems instead of generating thousands of lines of code.
 
 ## Mission
