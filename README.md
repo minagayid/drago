@@ -4,6 +4,10 @@
 
 AI website engineering platform. Produces an inspectable, deterministic site plan using theme/plugin ecosystems instead of generating thousands of lines of code.
 
+![DRAGO quick reference showing how to preview a website plan](docs/previews/quick-reference.jpg)
+
+*Quick reference · Save [the interactive guide](docs/previews/guide.html) and open it locally to copy the example. Follow the setup steps below first.*
+
 ## Compare plans before building
 
 ```mermaid
