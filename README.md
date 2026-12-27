@@ -4,6 +4,18 @@
 
 AI website engineering platform. Produces an inspectable, deterministic site plan using theme/plugin ecosystems instead of generating thousands of lines of code.
 
+## Compare plans before building
+
+```mermaid
+flowchart LR
+    A["Clinic brief"] --> B["Site plan"] --> C["Theme selection"]
+    B --> D["Plugin mapping"]
+    style A fill:#16324f,stroke:#16324f,color:#fff
+    style C fill:#d1fae5,stroke:#0f766e,color:#134e4a
+```
+
+Run `python drago.py dry-run --brief "Dental clinic website"` and inspect the proposed pages. Repeat with a request for a contact page and compare the plans. A plan does not publish a site.
+
 ## Mission
 
 Turn "I need a dental clinic website" into: site architecture, theme selection, plugin mapping, hosting config, security hardening, SEO setup — without writing custom PHP/CSS unless unavoidable.
