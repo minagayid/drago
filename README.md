@@ -67,4 +67,4 @@ result = deploy.apply()  # dry-run; returns status=dry_run
 ## Stack
 
 - Python 3.11+
-- Dependencies: see requirements.txt
+- The offline planner uses the Python standard library. `requirements.txt` currently lists no additional packages.
